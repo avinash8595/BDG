@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BDG Game - Premium Online Gaming Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles & Variables */
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --light: #f1f1f1;
+            --dark: #0f1419;
+            --gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f1419 100%);
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--gradient);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(233, 69, 96, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+            margin-left: 15px;
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+        }
+
+        /* Header Styles - Fixed */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(22, 33, 62, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+      /* Hero Section - Fixed Background */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('Images/BDG_page-0001.jpg') center/cover no-repeat;
+    z-index: -1;
+}
+
+.hero-bg:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(7, 13, 15, 0.4);
+}
+
+.hero-content {
+    max-width: 800px;
+    animation: fadeInUp 1s ease;
+    text-align: center;
+    margin: 10px auto;
+}
+
+.hero-content .btn {
+    padding: 20px 45px;
+    font-size: 1.3rem;
+    border-radius: 60px;
+}
+
+.hero-content {
+    margin-top: 270px;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    max-width: 600px;
+    margin: 40px auto 0;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.hero-image:hover {
+    transform: translateY(-10px);
+}
+
+.hero-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Mobile-specific adjustments */
+@media (max-width: 768px) {
+    .hero {
+        height: 70vh;
+        min-height: 500px;
+    }
+    
+    .hero-bg {
+        background-position: top center;
+    }
+    
+    .hero-content {
+        margin-top: 150px;
+    }
+    
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero {
+        height: 60vh;
+        min-height: 450px;
+    }
+    
+    .hero-content {
+        margin-top: 120px;
+    }
+    
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+}
+        /* About Section */
+        .about {
+            background: var(--secondary);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .about-image:hover {
+            transform: translateY(-10px);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Salary Plans Section */
+        .plans {
+            background: var(--primary);
+        }
+
+        .plans-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+        }
+
+        .plan-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            padding: 12px 30px;
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--accent);
+            border-radius: 50px;
+            margin: 0 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .tab-btn.active {
+            background: var(--accent);
+        }
+
+        .tab-btn:hover {
+            background: var(--accent);
+        }
+
+        .plan-table {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 15px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(233, 69, 96, 0.2);
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .plan-images {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            gap: 20px;
+        }
+
+        .plan-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .plan-image:hover {
+            transform: translateY(-10px);
+        }
+
+        .plan-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Terms Section - Updated to Side by Side Layout */
+        .terms {
+            background: var(--secondary);
+        }
+
+        .terms-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .terms-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .terms-image:hover {
+            transform: translateY(-10px);
+        }
+
+        .terms-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .terms-content {
+            flex: 1;
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .terms-list {
+            list-style: none;
+        }
+
+        .terms-list li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .terms-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* CTA Section */
+        .cta {
+            position: relative;
+            text-align: center;
+        }
+
+        .cta-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('Images/BDG_page-0008.jpg') center/cover no-repeat;
+            z-index: -1;
+        }
+
+        .cta:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 15, 30, 0.8);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta h2 {
+            color: white;
+        }
+
+        .cta-image {
+            max-width: 500px;
+            margin: 40px auto 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .cta-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            padding: 70px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 50px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+            padding-right: 20px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .footer-col p {
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            color: var(--light);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 3rem;
+            }
+
+            h2 {
+                font-size: 2.2rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .about-text,
+            .about-image {
+                flex: none;
+                width: 100%;
+            }
+
+            .plan-images {
+                flex-direction: column;
+            }
+
+            /* Terms section responsive */
+            .terms-container {
+                flex-direction: column;
+            }
+
+            .terms-image,
+            .terms-content {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            nav {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: var(--secondary);
+                padding: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            }
+
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav ul li {
+                margin: 0 0 15px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .btn {
+                display: block;
+                width: 100%;
+                margin-bottom: 15px;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+            }
+
+            .footer-col {
+                flex: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            section {
+                padding: 70px 0;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .plan-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .tab-btn {
+                margin: 5px 0;
+                width: 80%;
+            }
+
+            .terms-content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#" class="logo"><i class="fas fa-dice"></i> BDG GAME</a>
+            <div class="mobile-toggle" id="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav id="nav">
+                <ul>
+                    <li style="margin-top: 13px;"><a href="#home">Home</a></li>
+                    <li style="margin-top: 13px;"><a href="#about">About</a></li>
+                    <li style="margin-top: 13px;"><a href="#plans">Salary Plans</a></li>
+                    <li style="margin-top: 13px;"><a href="#terms">Terms</a></li>
+                    <li><a href="https://bdg3721.com//#/register?invitationCode=4344218392681" class="btn">Play Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <!-- <h1>WELCOME TO BDG</h1> -->
+                <!-- <p>GET READY TO WIN BIG WITH OUR AMAZING GAME!</p> -->
+                <a href="https://bdg3721.com//#/register?invitationCode=4344218392681" class="btn">Play Now</a>
+                <a href="https://t.me/+dVRMarcTS3pmOTA9" class="btn btn-outline">Telegram</a>
+
+                <div class="hero-image fade-in">
+                    <!-- <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="BDG Game Welcome"> -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2>About Us</h2>
+            <div class="about-content fade-in">
+                <div class="about-text">
+                    <p>BDG Game is an online gaming platform where users can play a variety of fun and exciting games.
+                        It is easy to use and offers games for all types of players, from beginners to experts.</p>
+                    <p>Our platform is designed with user experience in mind, providing a seamless and enjoyable gaming
+                        environment. Whether you're looking for casual games or competitive challenges, BDG Game has
+                        something for everyone.</p>
+                    <a href="https://t.me/+dVRMarcTS3pmOTA9" class="btn">Join Now</a>
+                </div>
+                <div class="about-image">
+                    <img src="Images/BDG_page-0002.jpg" alt="About BDG Game">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Salary Plans Section -->
+    <section class="plans" id="plans">
+        <div class="container">
+            <h2>Daily Salary Plans</h2>
+            <div class="plans-intro fade-in">
+                <p>Choose from our three salary plans to maximize your earnings. The more active players and recharge
+                    amounts in your team, the higher your daily salary!</p>
+            </div>
+
+            <div class="plan-tabs">
+                <button class="tab-btn active" data-plan="100">100% Plan</button>
+                <button class="tab-btn" data-plan="50">50% Plan</button>
+                <button class="tab-btn" data-plan="25">25% Plan</button>
+            </div>
+
+            <div class="plan-table fade-in">
+                <table id="plan-table">
+                    <!-- Table content will be populated by JavaScript -->
+                </table>
+            </div>
+
+            <div class="plan-images fade-in">
+                <div class="plan-image">
+                    <img src="Images/BDG_page-0004.jpg" alt="100% Plan">
+                </div>
+                <div class="plan-image">
+                    <img src="Images/BDG_page-0005.jpg" alt="50% Plan">
+                </div>
+                <div class="plan-image">
+                    <img src="Images/BDG_page-0006.jpg" alt="25% Plan">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terms Section - Updated Layout -->
+    <section class="terms" id="terms">
+        <div class="container">
+            <h2>Terms & Conditions</h2>
+            <div class="terms-container fade-in">
+                <div class="terms-image">
+                    <img src="Images/BDG_page-0007.jpg" alt="Terms & Conditions">
+                </div>
+                <div class="terms-content">
+                    <ul class="terms-list">
+                        <li>Must be Active and Recharge daily to play, bring fake member then salary will be hold or
+                            STOP</li>
+                        <li>Same IP , Same Bank details ,Same phone number cannot claim salary</li>
+                        <li>At least must have 30% to 50% off member do recharge again and have new member to get salary
+                        </li>
+                        <li>For great performance, find TEACHER for better offers</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-bg"></div>
+        <div class="container">
+            <div class="cta-content">
+                <h2>GET READY TO WIN BIG</h2>
+                <p>WITH OUR AMAZING GAME!</p>
+                <a href="https://bdg3721.com//#/register?invitationCode=4344218392681" class="btn">Play Now at bdggame3.com</a>
+
+                <div class="cta-image fade-in">
+                    <img src="Images/BDG_page-0003.jpg" alt="Thank You">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>BDG GAME</h3>
+                    <p>Premium online gaming platform offering exciting games and rewarding salary plans for all types
+                        of players.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#plans">Salary Plans</a></li>
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-globe"></i> bdggame3.com</p>
+                    <p><i class="fab fa-telegram"></i> freya_ftpretty</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 BDG Game. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const nav = document.getElementById('nav');
+
+        mobileToggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Plan Table Data
+        const planData = {
+            '100': [
+                ['10', '₹15,000', '₹700'],
+                ['20', '₹40,000', '₹1,100'],
+                ['45', '₹100,000', '₹2,600'],
+                ['65', '₹200,000', '₹4,100'],
+                ['100', '₹350,000', '₹7,000'],
+                ['150', '₹550,000', '₹10,000'],
+                ['200', '₹850,000', '₹15,000'],
+                ['500', '₹2,500,000', '₹50,000'],
+                ['1000', '₹5,000,000', '₹100,000']
+            ],
+            '50': [
+                ['10', '₹7,500', '₹350'],
+                ['20', '₹20,000', '₹550'],
+                ['45', '₹50,000', '₹1,300'],
+                ['65', '₹100,000', '₹2,050'],
+                ['100', '₹175,000', '₹3,500'],
+                ['150', '₹275,000', '₹5,000'],
+                ['200', '₹425,000', '₹7,500'],
+                ['500', '₹1,250,000', '₹25,000'],
+                ['1000', '₹2,500,000', '₹50,000']
+            ],
+            '25': [
+                ['10', '₹3,750', '₹175'],
+                ['20', '₹10,000', '₹275'],
+                ['45', '₹25,000', '₹650'],
+                ['65', '₹50,000', '₹1,025'],
+                ['100', '₹87,500', '₹1,750'],
+                ['150', '₹137,500', '₹2,500'],
+                ['200', '₹212,500', '₹3,750'],
+                ['500', '₹625,000', '₹12,500'],
+                ['1000', '₹1,250,000', '₹25,000']
+            ]
+        };
+
+        // Plan Tab Functionality
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const planTable = document.getElementById('plan-table');
+
+        function updatePlanTable(plan) {
+            const data = planData[plan];
+            let tableHTML = `
+                <thead>
+                    <tr>
+                        <th>DAILY ACTIVE PLAYER</th>
+                        <th>TEAM TOTAL RECHARGE</th>
+                        <th>DAILY SALARY</th>
+                    </tr>
+                </thead>
+                <tbody>
+            `;
+
+            data.forEach(row => {
+                tableHTML += `
+                    <tr>
+                        <td>${row[0]}</td>
+                        <td>${row[1]}</td>
+                        <td>${row[2]}</td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += '</tbody>';
+            planTable.innerHTML = tableHTML;
+        }
+
+        // Initialize with 100% plan
+        updatePlanTable('100');
+
+        // Add event listeners to tab buttons
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                tabBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                // Update table
+                updatePlanTable(btn.getAttribute('data-plan'));
+            });
+        });
+
+        // Fade-in Animation on Scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        function checkFade() {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Check on load and scroll
+        window.addEventListener('load', checkFade);
+        window.addEventListener('scroll', checkFade);
+    </script>
+</body>
+
+</html>
